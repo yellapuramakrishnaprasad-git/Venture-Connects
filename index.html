@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venture Connects — Where Innovators Meet Investors</title>
+<link rel="icon" type="image/jpeg" href="vc.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="nav-row">
+      <a href="#home" class="brand">
+        <span class="brand-mark">VC</span>
+        <span class="brand-name">Venture <span>Connects</span></span>
+      </a>
+      <nav class="menu">
+        <a href="#home" class="active">Home</a>
+        <a href="#entrepreneur">Entrepreneurs</a>
+        <a href="#investor">Investors</a>
+        <a href="#interests">Interests</a>
+        <a href="#searching">Search</a>
+        <a href="#matchings">Matches</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#home" class="btn btn-ghost" onclick="event.preventDefault(); openAuth('login');">Log in</a>
+        <a href="#home" class="btn btn-primary" onclick="event.preventDefault(); openAuth('signup');">Get started</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>&#9679;</span>1,240+ startups funded through the network
+        <span>&#9679;</span>$2.4B+ in capital facilitated to date
+        <span>&#9679;</span>860+ active accredited investors
+        <span>&#9679;</span>92% founder match satisfaction
+        <span>&#9679;</span>1,240+ startups funded through the network
+        <span>&#9679;</span>$2.4B+ in capital facilitated to date
+        <span>&#9679;</span>860+ active accredited investors
+        <span>&#9679;</span>92% founder match satisfaction
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <div id="home">
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Founders &amp; Capital, Matched</div>
+          <h1>Where great ideas <em>meet</em> the capital to build them.</h1>
+          <p class="lede">Venture Connects is the private network where vetted founders present real traction to accredited investors — no cold emails, no gatekeepers, just qualified introductions.</p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary" onclick="event.preventDefault(); openAuth('signup','entrepreneur');">I'm an Entrepreneur</a>
+            <a href="#" class="btn btn-outline" onclick="event.preventDefault(); openAuth('signup','investor');">I'm an Investor</a>
+          </div>
+          <div class="hero-proof">
+            <div><div class="stat-num" data-target="1240" data-suffix="+">0</div><div class="stat-label">Startups funded</div></div>
+            <div><div class="stat-num" data-target="860" data-suffix="+">0</div><div class="stat-label">Active investors</div></div>
+            <div><div class="stat-num" data-target="2.4" data-decimal="1" data-prefix="$" data-suffix="B">$0.0B</div><div class="stat-label">Capital facilitated</div></div>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <img src="vc1.jpg" alt="Founder and investor shaking hands after a pitch meeting">
+          <div class="hero-photo-caption">
+            <div class="eyebrow">Deal Room</div>
+            <p>"We closed our seed round three weeks after our first intro on Venture Connects."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auth card -->
+    <section class="section" style="padding-top:20px;">
+      <div class="wrap">
+        <div class="auth-card" id="authCard">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="tabLogin" onclick="setAuthMode('login')">Log in</button>
+            <button type="button" class="auth-tab" id="tabSignup" onclick="setAuthMode('signup')">Sign up</button>
+          </div>
+
+          <p class="sub" id="authSubtext">Log in to your Venture Connects account</p>
+
+          <div class="role-buttons" id="roleButtons">
+            <button type="button" class="btn btn-ghost" onclick="selectRole('entrepreneur', this)">I'm an Entrepreneur</button>
+            <button type="button" class="btn btn-ghost" onclick="selectRole('investor', this)">I'm an Investor</button>
+          </div>
+          <p class="role-hint">Choose the side of the table you sit on — this decides which dashboard you land on.</p>
+
+          <form id="authForm">
+            <div class="form-group" id="nameField" style="display:none;">
+              <label>Full name</label>
+              <input type="text" id="fullName" placeholder="Jordan Rivera">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" required placeholder="you@company.com">
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="password-container">
+                <input type="password" id="password" required placeholder="••••••••">
+                <span class="toggle-password" onclick="togglePassword()">&#128065;</span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Log in</button>
+          </form>
+          <div class="toggle-auth" id="authToggleText">New here? <a onclick="setAuthMode('signup')">Create an account</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Process</div>
+          <h2>How the match happens</h2>
+          <p>Three deliberate steps stand between a first login and a signed term sheet.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <span class="num">01 — Profile</span>
+            <h3>Build a real profile</h3>
+            <p>Founders upload a pitch deck and financials; investors set thesis, check size, and sector focus.</p>
+          </div>
+          <div class="step reveal">
+            <span class="num">02 — Match</span>
+            <h3>Get matched on fit</h3>
+            <p>Our filters surface counterparties by sector, stage, and interest — not by who shouts loudest.</p>
+          </div>
+          <div class="step reveal">
+            <span class="num">03 — Connect</span>
+            <h3>Take the meeting</h3>
+            <p>Message directly, share data-room access, and move the conversation off-platform when ready.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audience cards -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Two Sides, One Network</div>
+          <h2>Built for both ends of the table</h2>
+        </div>
+        <div class="audience-grid">
+          <div class="audience-card reveal" onclick="openAuth('signup','entrepreneur')">
+            <span class="tag">For Founders</span>
+            <h3>Raise your round</h3>
+            <p>Put your pitch deck, financials, and traction in front of investors who already fund your sector.</p>
+            <span class="btn">Start your profile &rarr;</span>
+          </div>
+          <div class="audience-card investor reveal" onclick="openAuth('signup','investor')">
+            <span class="tag">For Investors</span>
+            <h3>Source better deal flow</h3>
+            <p>Filter by sector, stage, and check size to see only the startups that match your thesis.</p>
+            <span class="btn">Set your criteria &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ ENTREPRENEUR DASHBOARD ============ -->
+  <div id="entrepreneur" style="display:none;">
+    <div class="page-hero">
+      <div class="wrap">
+        <div class="eyebrow">Founder Dashboard</div>
+        <h1>Showcase your startup</h1>
+        <p>Keep your documents current — investors browse profiles that are complete first.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="dashboard">
+        <div class="panel">
+          <h2>Business documents</h2>
+          <form id="entrepreneurUpload">
+            <div class="form-group">
+              <label>Pitch deck (PDF)</label>
+              <input type="file" accept=".pdf" required>
+            </div>
+            <div class="form-group">
+              <label>Financial projections (Excel or PDF)</label>
+              <input type="file" accept=".xlsx,.pdf" required>
+            </div>
+            <div class="form-group">
+              <label>Business plan</label>
+              <input type="file" accept=".docx,.pdf" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Upload documents</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Company details</h2>
+          <form id="entrepreneurInfo">
+            <div class="form-group">
+              <label>Company website</label>
+              <input type="url" required placeholder="https://yourcompany.com">
+            </div>
+            <div class="form-group">
+              <label>Founding date</label>
+              <input type="date" required>
+            </div>
+            <div class="form-group">
+              <label>Team members</label>
+              <textarea placeholder="List key team members and their roles"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save profile</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="portfolio-section">
+        <h2>Uploaded documents</h2>
+        <div class="document-list">No documents uploaded yet — files you add above will appear here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ INVESTOR DASHBOARD ============ -->
+  <div id="investor" style="display:none;">
+    <div class="page-hero">
+      <div class="wrap">
+        <div class="eyebrow">Investor Dashboard</div>
+        <h1>Refine your deal flow</h1>
+        <p>Set your thesis once — we'll keep surfacing founders who match it.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="dashboard">
+        <div class="panel">
+          <h2>Investment preferences</h2>
+          <form id="investorProfile">
+            <div class="form-group">
+              <label>Investment focus</label>
+              <select multiple size="4">
+                <option>Technology</option>
+                <option>Healthcare</option>
+                <option>Clean Energy</option>
+                <option>Fintech</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Accreditation proof (PDF)</label>
+              <input type="file" accept=".pdf" required>
+            </div>
+            <div class="form-group">
+              <label>Typical check size ($)</label>
+              <input type="range" min="10000" max="1000000" step="50000">
+            </div>
+            <button type="submit" class="btn btn-primary">Update profile</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Track record</h2>
+          <form id="investorTrack">
+            <div class="form-group">
+              <label>Previous investments</label>
+              <textarea placeholder="List previous investments (optional)"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="portfolio-section">
+        <h2>Portfolio management</h2>
+        <div class="document-list">No portfolio documents yet — uploaded materials will appear here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ INTERESTS ============ -->
+  <div id="interests" style="display:none;">
+    <div class="interests-wrap wrap">
+      <div class="interests-card">
+        <h2>Select your interests</h2>
+        <p class="sub">This helps us tailor the matches you see.</p>
+        <form id="interest">
+          <label class="check-row">
+            <input type="checkbox" name="interests" value="Health"> <label style="margin:0;">Health</label>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" name="interests" value="Business"> <label style="margin:0;">Business</label>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" name="interests" value="Technology"> <label style="margin:0;">Technology</label>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="otherCheck"> <label style="margin:0;">Other</label>
+          </label>
+          <input type="text" id="otherInput" placeholder="Specify your interest">
+          <button type="submit" class="btn btn-primary btn-block">Continue</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SEARCH ============ -->
+  <div id="searching" style="display:none;">
+    <div class="page-hero search-hero">
+      <div class="wrap">
+        <div class="eyebrow">Directory</div>
+        <h1>Find innovators &amp; investors</h1>
+        <p>Search the network by name, keyword, or sector interest.</p>
+      </div>
+    </div>
+    <div class="wrap search-container">
+      <div class="search-filters" style="margin-top:36px;">
+        <input type="text" id="searchQuery" placeholder="Search by name or keyword..." class="search-input">
+        <div class="interest-filters">
+          <h4>Filter by interests</h4>
+          <div class="filter-options">
+            <label class="filter-tag"><input type="checkbox" name="interest" value="Health" checked> Health</label>
+            <label class="filter-tag"><input type="checkbox" name="interest" value="Business" checked> Business</label>
+            <label class="filter-tag"><input type="checkbox" name="interest" value="Technology" checked> Technology</label>
+            <label class="filter-tag"><input type="checkbox" name="interest" value="Other" checked> Other</label>
+          </div>
+        </div>
+      </div>
+      <div class="results-container" id="resultsContainer"></div>
+      <div class="no-results" id="noResults" style="display:none;">
+        <div class="no-results-icon">&#128269;</div>
+        <h3>No matching profiles found</h3>
+        <p>Try adjusting your search terms or filters</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MATCHINGS ============ -->
+  <div id="matchings" style="display:none;">
+    <div class="page-hero">
+      <div class="wrap">
+        <div class="eyebrow">Your Matches</div>
+        <h1>Recommended for you</h1>
+        <p>Ranked by fit with your profile and stated interests.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="matches-grid" style="margin-top:36px;" id="matchesGrid"></div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark">VC</span>
+            <span class="brand-name">Venture Connects</span>
+          </div>
+          <p>The private network connecting vetted founders with accredited investors.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="#entrepreneur">For founders</a>
+          <a href="#investor">For investors</a>
+          <a href="#searching">Directory</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#home">About</a>
+          <a href="#home">Careers</a>
+          <a href="#home">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#home">Privacy</a>
+          <a href="#home">Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Venture Connects. All rights reserved.</span>
+        <span>Made for founders and investors who move fast.</span>
+      </div>
+    </div>
+  </footer>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
